@@ -25,8 +25,7 @@
   $$('.mmenu nav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
   wideMQ.addEventListener('change', e => { if (e.matches && root.classList.contains('menu-open')) setMenu(false); });
 
-  /* ---------- скролл: hero и шаги ---------- */
-  const hero = $('.hero__media');
+  /* ---------- скролл: шаги ---------- */
   const steps = $('#first');
   const stepsInner = $('.steps__in');
   const bar = $('.steps__bar > div');
@@ -49,8 +48,6 @@
 
   const tick = () => {
     const vh = innerHeight;
-    const p = reduce ? 1 : Math.min(1, Math.max(0, scrollY / (vh * 0.6)));
-    hero.style.transform = `scale(${(0.92 + 0.08 * p).toFixed(4)})`;
     if (steps.classList.contains('unpin')) return;
     const r = steps.getBoundingClientRect();
     const q = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - vh)));
