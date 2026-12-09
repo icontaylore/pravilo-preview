@@ -2,6 +2,8 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const EASE = 'cubic-bezier(.2,.8,.2,1)';
+  // Для появления при прокрутке: у EASE длинный хвост, блок ~0,4 с ползёт последний пиксель и «встаёт ступенькой»
+  const EASE_REVEAL = 'cubic-bezier(.25,.46,.45,.94)';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const wideMQ = matchMedia('(min-width: 1000px)');
   const HDR = 52;
@@ -82,8 +84,8 @@
       io.unobserve(el);
       el.style.opacity = '';
       el.animate(
-        [{ opacity: 0, transform: 'translateY(28px)' }, { opacity: 1, transform: 'none' }],
-        { duration: 900, delay: Number(el.dataset.delay || 0), easing: EASE, fill: 'backwards' }
+        [{ opacity: 0, transform: 'translate3d(0,18px,0)' }, { opacity: 1, transform: 'translate3d(0,0,0)' }],
+        { duration: 700, delay: Number(el.dataset.delay || 0), easing: EASE_REVEAL, fill: 'backwards' }
       );
     }), { rootMargin: '0px 0px -8% 0px', threshold: 0.01 });
     $$('[data-reveal]').forEach(el => { el.style.opacity = '0'; io.observe(el); });

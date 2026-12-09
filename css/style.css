@@ -161,7 +161,7 @@ img{display:block;max-width:100%}
 .steps__bar>div{height:100%;background:var(--blue);transform:scaleX(0);transform-origin:left center}
 .steps__media{flex:1 1 440px;min-width:0}
 .steps__frame{position:relative;height:clamp(140px,26svh,320px);border-radius:clamp(20px,2.4vw,28px);overflow:hidden;background:#E6E5E1}
-.steps__img{position:absolute;inset:0;opacity:0;pointer-events:none;transform:scale(1.06);transition:opacity .7s ease,transform 1.1s var(--ease)}
+.steps__img{position:absolute;inset:0;opacity:0;pointer-events:none;transform:scale(1.03);transition:opacity .6s ease,transform .8s cubic-bezier(.25,.46,.45,.94)}
 .steps__img.is-on{opacity:1;pointer-events:auto;transform:scale(1)}
 
 /* ---------- тренер ---------- */
