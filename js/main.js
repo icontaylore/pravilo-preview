@@ -148,24 +148,7 @@
   };
   // Демо-занятость из макета, пока нет реального расписания
   const isBusy = (day, ti) => (day * 5 + ti * 3) % 7 === 2 || (day === 0 && ti < 4);
-  const valid = () => ({
-    name: S.name.trim().length >= 2,
-    phone: S.phone.replace(/\D/g, '').length === 11,
-    agree: S.agree
-  });
-  const fmtPhone = d => {
-    if (!d) return '';
-    if (d[0] === '8') d = '7' + d.slice(1);
-    if (d[0] !== '7') d = '7' + d;
-    const p = d.slice(0, 11).slice(1);
-    let o = '+7';
-    if (p.length) o += ' (' + p.slice(0, 3);
-    if (p.length >= 3) o += ')';
-    if (p.length > 3) o += ' ' + p.slice(3, 6);
-    if (p.length > 6) o += '-' + p.slice(6, 8);
-    if (p.length > 8) o += '-' + p.slice(8, 10);
-    return o;
-  };
+  const valid = () => Lead.validLead(S);
 
   function render() {
     const k = Math.min(S.step, 2);
@@ -232,35 +215,56 @@
     if (S.step === 2) {
       const v = valid();
       if (!v.name || !v.phone || !v.agree) { S.tried = true; return render(); }
+      sendLead('booking', {
+        name: S.name.trim(), phone: S.phone, service: (SERVICES.find(x => x.id === S.svc) || SERVICES[0]).title,
+        day: S.day, time: S.time, concerns: S.concerns, contact: S.contact
+      });
     }
     go(S.step + 1);
   }
 
-  let closeTimer = 0;
+  /* ---------- окна: квиз и заявка на звонок ---------- */
+  const modals = new Map();
   let lastFocus = null;
-  function open(svc) {
-    clearTimeout(closeTimer);
+  function openModal(el) {
+    clearTimeout(modals.get(el));
     setMenu(false);
-    Object.assign(S, { step: 0, svc, time: null, tried: false });
     lastFocus = document.activeElement;
     document.body.style.overflow = 'hidden';
-    bk.classList.remove('is-shown');
-    bk.hidden = false;
-    render();
-    requestAnimationFrame(() => requestAnimationFrame(() => bk.classList.add('is-shown')));
-    $('.bk__x', bk).focus({ preventScroll: true });
+    el.classList.remove('is-shown');
+    el.hidden = false;
+    requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('is-shown')));
+    $('.bk__x', el).focus({ preventScroll: true });
   }
-  function close() {
-    bk.classList.remove('is-shown');
-    closeTimer = setTimeout(() => {
-      bk.hidden = true;
+  function closeModal(el) {
+    el.classList.remove('is-shown');
+    modals.set(el, setTimeout(() => {
+      el.hidden = true;
       document.body.style.overflow = '';
       if (lastFocus) lastFocus.focus({ preventScroll: true });
-    }, 420);
+    }, 420));
   }
+  const close = () => closeModal(bk);
 
-  $$('[data-book]').forEach(b => b.addEventListener('click', () => open('first')));
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !bk.hidden) close(); });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    $$('.bk').forEach(m => { if (!m.hidden) closeModal(m); });
+  });
+
+  $$('[data-book]').forEach(b => b.addEventListener('click', () => {
+    Object.assign(S, { step: 0, svc: 'first', time: null, tried: false });
+    render();
+    openModal(bk);
+  }));
+
+  const cb = $('#callback');
+  $$('[data-callback]').forEach(b => b.addEventListener('click', () => {
+    resetLeadForm($('form', cb));
+    openModal(cb);
+  }));
+  cb.addEventListener('click', e => {
+    if (e.target === cb || e.target.closest('[data-close]')) closeModal(cb);
+  });
 
   bk.addEventListener('click', e => {
     if (e.target === bk) return close();
@@ -284,12 +288,68 @@
 
   nameInp.addEventListener('input', () => { S.name = nameInp.value; render(); });
   phoneInp.addEventListener('input', () => {
-    const val = phoneInp.value;
-    let d = val.replace(/\D/g, '');
-    // Стёрли скобку/пробел/дефис — цифры не изменились, значит стираем последнюю цифру
-    if (val.length < S.phone.length && d === S.phone.replace(/\D/g, '')) d = d.slice(0, -1);
-    S.phone = fmtPhone(d);
+    S.phone = Lead.nextPhone(S.phone, phoneInp.value);
     phoneInp.value = S.phone;
     render();
+  });
+
+  /* ---------- простые формы: звонок из шапки и вопрос из FAQ ---------- */
+  // Пока заявки никуда не уходят: адрес приёма (бот, CRM, YCLIENTS) даст студия
+  function sendLead(kind, data) {
+    console.info('[заявка]', kind, data);
+  }
+
+  function resetLeadForm(form) {
+    form.reset();
+    form.dataset.tried = '';
+    form.dataset.phone = '';
+    $('[data-agree]', form).classList.remove('is-on', 'is-err');
+    $('[data-agree]', form).setAttribute('aria-pressed', 'false');
+    $$('[data-err]', form).forEach(e => { e.hidden = true; });
+    $$('.inp', form).forEach(i => i.classList.remove('is-err'));
+    $('.lform__fields', form).hidden = false;
+    $('.lform__done', form).hidden = true;
+  }
+
+  function checkLeadForm(form) {
+    const f = form.elements;
+    const agree = $('[data-agree]', form);
+    const v = Lead.validLead({ name: f.name.value, phone: f.phone.value, agree: agree.classList.contains('is-on') });
+    const show = form.dataset.tried === '1';
+    f.name.classList.toggle('is-err', show && !v.name);
+    f.phone.classList.toggle('is-err', show && !v.phone);
+    agree.classList.toggle('is-err', show && !v.agree);
+    $('[data-err="name"]', form).hidden = !(show && !v.name);
+    $('[data-err="phone"]', form).hidden = !(show && !v.phone);
+    $('[data-err="agree"]', form).hidden = !(show && !v.agree);
+    return v.name && v.phone && v.agree;
+  }
+
+  $$('form[data-lead]').forEach(form => {
+    const f = form.elements;
+    f.phone.addEventListener('input', () => {
+      form.dataset.phone = Lead.nextPhone(form.dataset.phone || '', f.phone.value);
+      f.phone.value = form.dataset.phone;
+      checkLeadForm(form);
+    });
+    f.name.addEventListener('input', () => checkLeadForm(form));
+    $('[data-agree]', form).addEventListener('click', e => {
+      const on = e.currentTarget.classList.toggle('is-on');
+      e.currentTarget.setAttribute('aria-pressed', String(on));
+      checkLeadForm(form);
+    });
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      form.dataset.tried = '1';
+      if (!checkLeadForm(form)) return;
+      const kind = form.dataset.lead;
+      const name = f.name.value.trim();
+      sendLead(kind, { name, phone: f.phone.value, comment: f.comment ? f.comment.value.trim() : '' });
+      $('[data-done-text]', form).textContent = kind === 'question'
+        ? `Спасибо, ${name}! Перезвоним на ${f.phone.value} и ответим на вопрос.`
+        : `Спасибо, ${name}! Перезвоним на ${f.phone.value} в ближайшее время.`;
+      $('.lform__fields', form).hidden = true;
+      $('.lform__done', form).hidden = false;
+    });
   });
 })();

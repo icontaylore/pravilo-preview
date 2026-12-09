@@ -13,6 +13,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
+<script src="js/lead.js" defer></script>
 <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -30,7 +31,7 @@
     <div class="hdr__act">
       <a href="tel:+79991090909" class="hdr__tel" aria-label="Позвонить: +7 999 109-09-09"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.6 4.2-2 1.5a12 12 0 0 0 6.2 6.2l1.5-2L20 15.5V19a2 2 0 0 1-2.2 2A16 16 0 0 1 3 6.2 2 2 0 0 1 5 4z"/></svg><span>+7 999 109-09-09</span></a>
       <a href="https://t.me/Pravilo_Samara" target="_blank" rel="noopener" class="ibtn" aria-label="Написать в Telegram"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M21.4 4.3 18.3 19c-.2 1-.9 1.3-1.8.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.9 8.8-8c.4-.3-.1-.5-.6-.2L6.2 12.8l-4.6-1.4c-1-.3-1-1 .2-1.5l18-6.9c.8-.3 1.6.2 1.6 1.3z"/></svg></a>
-      <button type="button" class="btn btn--sm" data-book>Записаться</button>
+      <button type="button" class="btn btn--sm" data-callback><span class="only-d">Оставить заявку</span><span class="only-m">Заявка</span></button>
       <button type="button" class="burger" aria-label="Меню" aria-expanded="false" aria-controls="mmenu">
         <span><i></i><i></i></span>
       </button>
@@ -90,10 +91,14 @@
     <h2 class="h2 h2--md" data-reveal data-delay="70">Спине нужна разгрузка.</h2>
     <p class="lead lead--fit" data-reveal data-delay="140">«Правило» — деревянная рама с тросами. Руки и ноги закрепляют в мягких манжетах, и тело плавно вытягивается под собственным весом, без рывков.</p>
     <div class="fit__grid">
-      <div class="fcard" data-reveal><span class="fcard__t">Много сидите</span><span class="fcard__d">К вечеру затекают спина и шея, хочется потянуться.</span></div>
-      <div class="fcard" data-reveal data-delay="80"><span class="fcard__t">Чувствуете скованность</span><span class="fcard__d">Тело стало менее подвижным, наклоны и повороты даются труднее.</span></div>
-      <div class="fcard" data-reveal data-delay="160"><span class="fcard__t">Следите за осанкой</span><span class="fcard__d">Сутулитесь и хотите расправить плечи.</span></div>
-      <div class="fcard" data-reveal data-delay="240"><span class="fcard__t">Много нагрузок</span><span class="fcard__d">Спорт или физическая работа: телу нужно восстановиться.</span></div>
+      <div class="fcard" data-reveal><div class="fcard__pic"><img src="img/fit-sit.webp" alt="Женщина за рабочим столом растирает затёкшую шею" loading="lazy"></div><div class="fcard__txt"><span class="fcard__t">Много сидите</span><span class="fcard__d">Офис, ноутбук, машина. К вечеру затекают спина и шея.</span></div></div>
+      <div class="fcard" data-reveal data-delay="60"><div class="fcard__pic"><img src="img/fit-move.webp" alt="Мужчина вечером на диване с телефоном" loading="lazy"></div><div class="fcard__txt"><span class="fcard__t">Мало двигаетесь</span><span class="fcard__d">Удалёнка и диван вместо прогулок. Телу не хватает движения.</span></div></div>
+      <div class="fcard" data-reveal data-delay="120"><div class="fcard__pic"><img src="img/fit-lower.webp" alt="Мужчина встаёт из-за стола и потягивается, держась за поясницу" loading="lazy"></div><div class="fcard__txt"><span class="fcard__t">Устаёт поясница</span><span class="fcard__d">После рабочего дня тянет спину, хочется разогнуться.</span></div></div>
+      <div class="fcard" data-reveal data-delay="180"><div class="fcard__pic"><img src="img/fit-neck.webp" alt="Женщина у ноутбука тянет шею в сторону" loading="lazy"></div><div class="fcard__txt"><span class="fcard__t">Затекают шея и плечи</span><span class="fcard__d">Телефон и экран весь день, плечи к вечеру каменные.</span></div></div>
+      <div class="fcard" data-reveal><div class="fcard__pic"><img src="img/fit-posture.webp" alt="Молодой человек сутулится над ноутбуком" loading="lazy"></div><div class="fcard__txt"><span class="fcard__t">Сутулитесь</span><span class="fcard__d">Плечи уходят вперёд, хочется расправить спину.</span></div></div>
+      <div class="fcard" data-reveal data-delay="60"><div class="fcard__pic"><img src="img/fit-stiff.webp" alt="Женщина наклоняется завязать кроссовки" loading="lazy"></div><div class="fcard__txt"><span class="fcard__t">Чувствуете скованность</span><span class="fcard__d">Наклоны и повороты даются труднее, чем раньше.</span></div></div>
+      <div class="fcard" data-reveal data-delay="120"><div class="fcard__pic"><img src="img/fit-sport.webp" alt="Мужчина растягивается после пробежки" loading="lazy"></div><div class="fcard__txt"><span class="fcard__t">Много нагрузок</span><span class="fcard__d">Спорт или физическая работа: телу нужно восстановиться.</span></div></div>
+      <div class="fcard" data-reveal data-delay="180"><div class="fcard__pic"><img src="img/fit-stress.webp" alt="Женщина с закрытыми глазами расслабляет плечи" loading="lazy"></div><div class="fcard__txt"><span class="fcard__t">Устали от стресса</span><span class="fcard__d">Зажатые плечи, тяжело расслабиться и выдохнуть.</span></div></div>
     </div>
     <p class="fit__note" data-reveal>Есть противопоказания. При острой боли, травмах, после операций и при беременности сначала посоветуйтесь с врачом.</p>
   </div>
@@ -102,9 +107,11 @@
 <section id="first" class="steps">
   <div class="steps__pin">
     <div class="steps__in">
+      <div class="steps__head">
+        <span class="eyebrow">75 минут · 4 000 ₽ · готовиться не нужно</span>
+        <h2 class="h2 h2--steps">Как проходит первое занятие</h2>
+      </div>
       <div class="steps__txt">
-        <span class="eyebrow">Первое занятие</span>
-        <h2 class="h2 h2--steps">Четыре шага. 75&nbsp;минут.</h2>
         <ol class="steps__list">
           <li class="step is-on">
             <button type="button" class="step__btn" data-step="0"><span class="step__n">1</span><span class="step__t">Знакомство</span><span class="step__d">10 мин</span></button>
@@ -124,6 +131,7 @@
           </li>
         </ol>
         <div class="steps__bar"><div></div></div>
+        <button type="button" class="btn btn--lg steps__cta" data-book>Записаться на первое занятие</button>
       </div>
       <div class="steps__media">
         <div class="steps__frame">
@@ -137,27 +145,24 @@
   </div>
 </section>
 
-<section id="trainer" class="sec dark trainer">
-  <div class="wrap w-980 head">
-    <span class="eyebrow" data-reveal>Кто ведёт</span>
-    <h2 class="h2 h2--trainer" data-reveal data-delay="70">Евгений. Сначала объяснит, потом вытянет.</h2>
-    <p class="lead lead--trainer" data-reveal data-delay="140">Расскажет, как устроен мышечный корсет и откуда берётся боль в спине. Подберёт упражнения под ваш уровень. Первое занятие — мягко, по самочувствию.</p>
-  </div>
-  <!-- cred--todo: черновые места под регалии, заполнить данными студии и убрать класс -->
-  <ul class="creds" data-reveal>
-    <li class="cred cred--todo"><span class="cred__t">N лет</span><span class="cred__d">ведёт занятия на «Правиле»</span><span class="cred__tag">уточнить у студии</span></li>
-    <li class="cred cred--todo"><span class="cred__t">N+</span><span class="cred__d">проведённых занятий</span><span class="cred__tag">уточнить у студии</span></li>
-    <li class="cred cred--todo"><span class="cred__t">Обучение</span><span class="cred__d">где учился работе на тренажёре и МФР, сертификаты</span><span class="cred__tag">уточнить у студии</span></li>
-  </ul>
-  <div class="mwrap w-1200 trainer__media" data-reveal>
-    <div class="frame trainer__frame">
+<section id="trainer" class="dark trainer">
+  <div class="trainer__in">
+    <div class="trainer__txt">
+      <span class="eyebrow" data-reveal>Кто ведёт</span>
+      <!-- todo: черновые места (фамилия, отчество, регалии), заполнить данными студии и убрать класс todo -->
+      <h2 class="h2 h2--trainer" data-reveal data-delay="70"><span class="todo" title="уточнить у студии">Фамилия</span> Евгений <span class="todo" title="уточнить у студии">Отчество</span></h2>
+      <p class="trainer__role" data-reveal data-delay="100">Инструктор по работе на тренажёре «Правило»</p>
+      <p class="lead lead--trainer" data-reveal data-delay="140">Сначала объяснит, потом вытянет. Расскажет, как устроен мышечный корсет, подберёт упражнения под ваш уровень. Первое занятие проходит мягко, по самочувствию.</p>
+      <ul class="creds" data-reveal data-delay="180">
+        <li class="cred todo"><span class="cred__t">N лет</span><span class="cred__d">ведёт занятия на «Правиле»</span></li>
+        <li class="cred todo"><span class="cred__t">N+</span><span class="cred__d">проведённых занятий</span></li>
+        <li class="cred todo"><span class="cred__t">Обучение</span><span class="cred__d">где учился, сертификаты</span></li>
+      </ul>
+    </div>
+    <div class="trainer__pic" data-reveal>
       <div class="media" data-ph="Портрет Евгения в зале"><img src="img/trainer.webp" alt="Инструктор Евгений в зале студии «Правило»" loading="lazy"></div>
     </div>
   </div>
-  <figure class="wrap w-820 quote" data-reveal>
-    <blockquote>«Первая тренировка прошла очень мягко. Ощущение после — „хочу ещё“!»</blockquote>
-    <figcaption>Светлана, отзыв на Яндекс Картах</figcaption>
-  </figure>
 </section>
 
 <section id="prices" class="sec prices">
@@ -211,7 +216,6 @@
   <div class="wrap w-1180 head head--tight">
     <span class="eyebrow" data-reveal>Отзывы</span>
     <h2 class="h2 h2--md" data-reveal data-delay="70">Выходишь другим человеком.</h2>
-    <p class="lead lead--reviews" data-reveal data-delay="140">4,6 из 5 по 11 оценкам на Яндекс Картах</p>
   </div>
   <div class="rail rail--smooth rail--bleed reviews__rail" id="revRail">
     <!-- Фото приложены авторами к отзывам на Яндекс Картах, оценки у всех 5 -->
@@ -305,8 +309,9 @@
 </section>
 
 <section id="faq" class="sec faq">
-  <div class="wrap w-820 faq__in">
+  <div class="wrap w-1180 faq__in">
     <h2 class="h2 h2--md faq__h" data-reveal>Вопросы.</h2>
+    <div class="faq__grid">
     <div class="faq__list" data-reveal data-delay="80">
       <div class="qa is-open">
         <button type="button" class="qa__q" aria-expanded="true"><span>Нужна ли подготовка?</span><span class="qa__ic" aria-hidden="true">+</span></button>
@@ -328,6 +333,26 @@
         <button type="button" class="qa__q" aria-expanded="false"><span>Как оплатить?</span><span class="qa__ic" aria-hidden="true">+</span></button>
         <div class="qa__a"><div><p>СБП, QR-код, перевод или наличные в студии. Можно купить подарочный сертификат.</p></div></div>
       </div>
+    </div>
+    <form class="lform lform--card" data-lead="question" novalidate data-reveal data-delay="140">
+      <div class="lform__fields">
+        <h3 class="lform__h">Остались вопросы?</h3>
+        <p class="lform__sub">Оставьте номер и вопрос. Перезвоним и всё расскажем.</p>
+        <input type="text" class="inp" name="name" placeholder="Имя" aria-label="Имя" autocomplete="name">
+        <span class="err err--up" data-err="name" hidden>Как к вам обращаться?</span>
+        <input type="tel" class="inp" name="phone" placeholder="Телефон" aria-label="Телефон" autocomplete="tel" inputmode="tel">
+        <span class="err err--up" data-err="phone" hidden>Нужно 10 цифр после +7</span>
+        <textarea class="inp inp--area" name="comment" rows="3" placeholder="Ваш вопрос" aria-label="Ваш вопрос"></textarea>
+        <button type="button" class="agree" data-agree aria-pressed="false"><span class="agree__box"></span><span class="agree__txt">Согласен(на) на обработку персональных данных</span></button>
+        <span class="err err--up" data-err="agree" hidden>Нужно согласие, чтобы мы могли связаться</span>
+        <button type="submit" class="btn btn--lg lform__btn">Задать вопрос</button>
+      </div>
+      <div class="lform__done" hidden>
+        <div class="done__ok">✓</div>
+        <h3 class="lform__h">Вопрос отправлен.</h3>
+        <p class="lform__sub" data-done-text></p>
+      </div>
+    </form>
     </div>
   </div>
 </section>
@@ -352,6 +377,35 @@
     <span class="foot__legal">© 2026 Студия «Правило». Занятия не заменяют лечение: при заболеваниях проконсультируйтесь с врачом.</span>
   </div>
 </footer>
+
+<div class="bk" id="callback" hidden>
+  <div class="bk__panel" role="dialog" aria-modal="true" aria-label="Заявка на звонок">
+    <div class="bk__grip"><span></span></div>
+    <div class="bk__top">
+      <span class="bk__name">Заявка на звонок</span>
+      <button type="button" class="bk__x" data-close aria-label="Закрыть">✕</button>
+    </div>
+    <form class="lform bk__body" data-lead="callback" novalidate>
+      <div class="lform__fields">
+        <h3 class="bk__h">Оставьте номер, перезвоним</h3>
+        <p class="lform__sub">Подберём удобное время и ответим на вопросы. Первое занятие: 75 минут, 4 000 ₽.</p>
+        <input type="text" class="inp" name="name" placeholder="Имя" aria-label="Имя" autocomplete="name">
+        <span class="err err--up" data-err="name" hidden>Как к вам обращаться?</span>
+        <input type="tel" class="inp" name="phone" placeholder="Телефон" aria-label="Телефон" autocomplete="tel" inputmode="tel">
+        <span class="err err--up" data-err="phone" hidden>Нужно 10 цифр после +7</span>
+        <button type="button" class="agree" data-agree aria-pressed="false"><span class="agree__box"></span><span class="agree__txt">Согласен(на) на обработку персональных данных</span></button>
+        <span class="err err--up" data-err="agree" hidden>Нужно согласие, чтобы мы могли связаться</span>
+        <button type="submit" class="btn btn--lg lform__btn">Жду звонка</button>
+      </div>
+      <div class="lform__done" hidden>
+        <div class="done__ok">✓</div>
+        <h3 class="bk__h">Заявка отправлена.</h3>
+        <p class="lform__sub" data-done-text></p>
+        <button type="button" class="done__close" data-close>Готово</button>
+      </div>
+    </form>
+  </div>
+</div>
 
 <div class="bk" id="booking" hidden>
   <div class="bk__panel" role="dialog" aria-modal="true" aria-label="Запись на занятие">
