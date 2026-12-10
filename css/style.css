@@ -84,6 +84,8 @@ img{display:block;max-width:100%}
 .ibtn,.hdr__tel{flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--gray);color:var(--blue);text-decoration:none;transition:background-color .2s ease,color .2s ease}
 .ibtn:hover,.hdr__tel:hover{background:#E3E3E0}
 .hdr__tel span{display:none}
+.hdr__contacts{display:contents}
+.hdr__mail{display:none}
 .burger{width:44px;height:44px;margin-right:-10px;display:flex;align-items:center;justify-content:center;background:none;border:none;cursor:pointer}
 .burger>span{position:relative;display:block;width:18px;height:10px}
 .burger i{position:absolute;left:0;width:18px;height:1.5px;border-radius:2px;background:var(--ink);transition:transform .35s var(--ease)}
@@ -98,6 +100,8 @@ img{display:block;max-width:100%}
 .mmenu nav a{padding:10px 0;font:600 28px/1.15 var(--f);letter-spacing:-.02em;color:var(--ink);text-decoration:none}
 .mmenu__foot{margin-top:auto;display:flex;flex-direction:column}
 .mmenu__tel{font:600 22px/1 var(--f);letter-spacing:-.02em;color:var(--ink);text-decoration:none;padding:12px 0}
+.mmenu__tel--2{padding-top:0}
+.mmenu__mail{font:500 15px/1 var(--f);color:var(--muted);text-decoration:none;padding:4px 0 12px}
 .mmenu__tg{font:500 17px/1 var(--f);color:var(--blue);text-decoration:none;padding:12px 0}
 
 /* ---------- первый экран ---------- */
@@ -395,6 +399,10 @@ img{display:block;max-width:100%}
   .hdr__tel:hover{background:none;color:var(--blue)}
   .hdr__tel svg{display:none}
   .hdr__tel span{display:inline}
+  .hdr__contacts{display:flex;flex-direction:column;align-items:flex-end;gap:4px;margin-right:4px}
+  .hdr__contacts .hdr__tel{margin-right:0}
+  .hdr__mail{display:block;font:500 12px/1 var(--f);color:var(--muted);text-decoration:none;white-space:nowrap}
+  .hdr__mail:hover{color:var(--blue)}
   .hero__media{display:block;position:relative;height:clamp(540px,calc(100svh - 124px),800px);border-radius:var(--r-media);overflow:hidden;background:#161616}
   .hero__pic{position:absolute;inset:0;aspect-ratio:auto;border-radius:0}
   .hero__pic .media img{object-position:50% 60%}
