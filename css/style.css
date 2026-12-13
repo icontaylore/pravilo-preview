@@ -279,6 +279,13 @@ img{display:block;max-width:100%}
 .qa__a>div{overflow:hidden}
 .qa__a p{margin:0;padding:0 40px 24px 0;font:400 17px/1.6 var(--f);color:#555555;opacity:0;transition:opacity .35s ease}
 .qa.is-open .qa__a p{opacity:1}
+.qa__rich{padding:0 40px 24px 0;font:400 16px/1.55 var(--f);color:#555555;opacity:0;transition:opacity .35s ease}
+.qa.is-open .qa__rich{opacity:1}
+.qa__rich p{margin:0 0 10px;padding:0;font:inherit;color:inherit;opacity:1}
+.qa__rich p:last-child{margin-bottom:0}
+.qa__rich ul{margin:0 0 14px;padding:0 0 0 18px;columns:2 240px;column-gap:28px}
+.qa__rich li{margin:0 0 6px;break-inside:avoid}
+.fit__note a{color:var(--blue)}
 
 /* ---------- финал и подвал ---------- */
 .final{padding:clamp(96px,12vw,168px) 0;text-align:center}
