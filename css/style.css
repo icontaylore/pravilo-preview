@@ -266,7 +266,7 @@ img{display:block;max-width:100%}
 .lform__h{margin:0;font:700 clamp(24px,2.4vw,30px)/1.1 var(--f);letter-spacing:-.035em}
 .lform__sub{margin:0 0 6px;font:400 15px/1.5 var(--f);color:var(--muted)}
 .lform__btn{width:100%;margin-top:6px}
-.inp--area{height:auto;min-height:96px;padding:14px 18px;line-height:1.45;resize:vertical;font-family:var(--f)}
+.inp.inp--area{height:auto;min-height:96px;padding:15px 18px;line-height:1.45;resize:vertical}
 #callback .bk__body{display:block}
 .faq__h{text-align:center}
 .faq__list{display:flex;flex-direction:column;border-bottom:1px solid rgba(20,20,20,.14)}
